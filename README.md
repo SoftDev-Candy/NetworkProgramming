@@ -110,8 +110,7 @@ This project is ideal for understanding:
 
 ## License
 
-[Your chosen license]
-
+MIT Licence
 ## Author
 
-[Your name/username]
+Swastik 
