@@ -57,6 +57,39 @@ int main(int argc, char* argv)
 		std::cout << "Client can start sending and reciving data ..." << std::endl;
 
 	}
+
+	std::cout << "=== Step 4- Chat to the Server ===" << std::endl;
+
+	char buffer[200];
+
+	std::cout << "Please enter a message to send to the server :";
+
+	std::cin.getline(buffer , 200);
+
+	int byteCount = send(clientSocket, buffer, 200, 0);
+
+	if (byteCount > 0)
+	{
+		std::cout << "Message sent" << std::endl;
+	}
+	else
+	{
+		WSACleanup();
+	}
+	 byteCount = recv(clientSocket, buffer, 200, 0);
+
+	if (byteCount > 0)
+	{
+		std::cout << "Message recived" << buffer << std::endl;
+	}
+	else
+	{
+		WSACleanup();
+	}
+	std::cout << "=== Step 5- CLose Socket ===" << std::endl;
+
+
+
 	system("pause");
 	WSACleanup();
 	return 0;

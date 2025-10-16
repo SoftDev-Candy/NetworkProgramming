@@ -81,6 +81,36 @@ int main(int argc, char* argv) {
 
     std::cout << "Accepted Connection" << std::endl;
 
+
+    std::cout << "=== Step 6 - Chat to the client ===" << std::endl;
+    char buffer[200];
+
+    int byteCount = recv(acceptSocket ,buffer, 200,0 );
+
+    if (byteCount > 0)
+    {
+        std::cout << "Message sent" << std::endl;
+    }
+    else
+    {
+        WSACleanup();
+    }
+
+    char confirmation[200] = "Message Recieved";
+
+    byteCount = send(acceptSocket ,confirmation,200,0);
+
+    if (byteCount > 0)
+    {
+        std::cout << "Message sent" << std::endl;
+    }
+    else
+    {
+        WSACleanup();
+    }
+
+    std::cout << "=== Step 7 - Close socket ===" << std::endl;
+    
     system("pause");
     WSACleanup();
     
